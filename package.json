@@ -1,9 +1,17 @@
 {
-  "name": "jdk-053-focus-stack",
+  "name": "transmittance-mapping",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "typecheck": "tsc --noEmit", "build": "vite build" },
-  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0", "lucide-react": "^0.577.0" },
-  "devDependencies": { "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "typescript": "~5.9.3", "vite": "^7.2.0" }
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "test": "npm run test:engine && npm run test:pipeline",
+    "test:engine": "esbuild scripts/engine.test.ts --bundle --platform=node --format=esm --outfile=scripts/.engine.test.mjs && node scripts/.engine.test.mjs && rm -f scripts/.engine.test.mjs",
+    "test:pipeline": "esbuild scripts/pipeline.test.ts --bundle --platform=node --format=esm --outfile=scripts/.pipeline.test.mjs && node scripts/.pipeline.test.mjs && rm -f scripts/.pipeline.test.mjs",
+    "verify": "node scripts/verify-engine.mjs"
+  },
+  "dependencies": { "lucide-react": "^0.577.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": { "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "esbuild": "^0.28.2", "typescript": "~5.9.3", "vite": "^7.2.0" }
 }
